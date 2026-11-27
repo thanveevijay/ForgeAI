@@ -1,0 +1,216 @@
+{
+  "created_at": "2026-11-27T21:52:54.174547+00:00",
+  "brief": "I need an HR assistant for shore staff that answers leave and attendance policy questions.",
+  "groundability_summary": {
+    "total_topics": 12,
+    "supported": 12,
+    "partially_supported": 0,
+    "unsupported": 0
+  },
+  "groundability": [
+    {
+      "topic": "1. Working Hours",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "1. Working Hours",
+          "sentence": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "2. Attendance Recording",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0002",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "2. Attendance Recording",
+          "sentence": "Employees must record their attendance using the company's attendance management system."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "3. Late Arrival",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0003",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "3. Late Arrival",
+          "sentence": "Employees arriving more than 15 minutes after their scheduled start time are marked late."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "4. Work From Home",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0004",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "4. Work From Home",
+          "sentence": "Employees may request up to 2 work-from-home days per week, subject to manager approval."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "5. Absence",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0005",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "5. Absence",
+          "sentence": "Employees who are absent without prior approval must notify their reporting manager as soon as possible."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "6. Attendance Correction",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0006",
+          "source": "HR_Attendance_Policy.txt",
+          "section": "6. Attendance Correction",
+          "sentence": "Attendance correction requests must be submitted to HR within 3 working days of the discrepancy."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "1. Annual Leave",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0007",
+          "source": "HR_Leave_Policy.txt",
+          "section": "1. Annual Leave",
+          "sentence": "Employees are entitled to 20 days of paid annual leave per calendar year."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "2. Sick Leave",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0008",
+          "source": "HR_Leave_Policy.txt",
+          "section": "2. Sick Leave",
+          "sentence": "Employees are entitled to 10 days of paid sick leave per year."
+        },
+        {
+          "id": "E0009",
+          "source": "HR_Leave_Policy.txt",
+          "section": "2. Sick Leave",
+          "sentence": "A medical certificate is required for sick leave exceeding two consecutive working days."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "3. Casual Leave",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0010",
+          "source": "HR_Leave_Policy.txt",
+          "section": "3. Casual Leave",
+          "sentence": "Employees are entitled to 6 days of casual leave per year."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "4. Leave Approval",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0011",
+          "source": "HR_Leave_Policy.txt",
+          "section": "4. Leave Approval",
+          "sentence": "Employees must submit leave requests at least 3 working days in advance."
+        },
+        {
+          "id": "E0012",
+          "source": "HR_Leave_Policy.txt",
+          "section": "4. Leave Approval",
+          "sentence": "Approval from the reporting manager is mandatory."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "5. Leave Carry Forward",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0013",
+          "source": "HR_Leave_Policy.txt",
+          "section": "5. Leave Carry Forward",
+          "sentence": "A maximum of 5 unused annual leave days can be carried forward to the next calendar year."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    },
+    {
+      "topic": "6. Public Holidays",
+      "status": "supported",
+      "reason": "The supplied documents contain direct evidence in the matching policy section(s).",
+      "evidence": [
+        {
+          "id": "E0014",
+          "source": "HR_Leave_Policy.txt",
+          "section": "6. Public Holidays",
+          "sentence": "The company observes 12 public holidays annually."
+        },
+        {
+          "id": "E0015",
+          "source": "HR_Leave_Policy.txt",
+          "section": "6. Public Holidays",
+          "sentence": "The official holiday calendar is shared at the beginning of each year."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "section_scoped_evidence"
+    }
+  ],
+  "audience_applicability": {
+    "status": "not_documented",
+    "reason": "The brief targets shore staff, but the supplied policy documents do not explicitly establish whether the general employee policies apply to shore staff.",
+    "evidence": []
+  },
+  "warnings": []
+}

@@ -1,0 +1,40 @@
+{
+  "questions_generated": [
+    "Does the assistant need to provide real-time updates on leave and attendance status for shore staff?",
+    "Should the assistant be able to handle leave requests and approvals for shore staff?",
+    "Is it necessary for the assistant to include examples of leave and attendance policies in its responses?",
+    "Can the assistant provide links to the full policy documents for further reading?",
+    "Should the assistant be able to answer questions about the company's leave and attendance policies in a general way, or should it only provide specific information from the documents?"
+  ],
+  "questions_asked": [
+    "Does the assistant need to provide real-time updates on leave and attendance status for shore staff?",
+    "Should the assistant be able to handle leave requests and approvals for shore staff?",
+    "Is it necessary for the assistant to include examples of leave and attendance policies in its responses?",
+    "Can the assistant provide links to the full policy documents for further reading?",
+    "Should the assistant be able to answer questions about the company's leave and attendance policies in a general way, or should it only provide specific information from the documents?"
+  ],
+  "answers": [
+    {
+      "question": "Does the assistant need to provide real-time updates on leave and attendance status for shore staff?",
+      "answer": "\"No. The assistant should provide policy-based information using the uploaded documents. Real-time individual leave balances, attendance records, and approval statuses are outside the current scope.\""
+    },
+    {
+      "question": "Should the assistant be able to handle leave requests and approvals for shore staff?",
+      "answer": "\"No. The assistant should only provide guidance on leave policies and approval procedures. Submitting leave requests, managing them, and approving or rejecting requests are outside the current scope.\""
+    },
+    {
+      "question": "Is it necessary for the assistant to include examples of leave and attendance policies in its responses?",
+      "answer": "\"Yes. The assistant should include short, relevant examples wherever they help clarify leave and attendance policies. All examples must be based strictly on the uploaded documents and must not introduce unsupported rules or assumptions.\""
+    },
+    {
+      "question": "Can the assistant provide links to the full policy documents for further reading?",
+      "answer": "\"Yes. The assistant should provide links or references to the relevant uploaded leave and attendance policy documents whenever possible, allowing shore staff to consult the original policies for further details.\""
+    },
+    {
+      "question": "Should the assistant be able to answer questions about the company's leave and attendance policies in a general way, or should it only provide specific information from the documents?",
+      "answer": "\"The assistant should answer using the specific information available in the uploaded policy documents. It may explain the information in a general and easy-to-understand way, but it must not make assumptions or provide unsupported company policy details. If information is unavailable, it should clearly state that the documents do not specify it.\""
+    }
+  ],
+  "answered_count": 5,
+  "unanswered_questions": []
+}

@@ -1,0 +1,10 @@
+openai
+pydantic
+python-dotenv
+pyyaml
+requests
+pymupdf
+pandas
+chromadb
+sentence-transformers
+rank-bm25

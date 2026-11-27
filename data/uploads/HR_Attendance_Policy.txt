@@ -1,0 +1,19 @@
+# Company HR Attendance Policy
+
+## 1. Working Hours
+Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.
+
+## 2. Attendance Recording
+Employees must record their attendance using the company's attendance management system.
+
+## 3. Late Arrival
+Employees arriving more than 15 minutes after their scheduled start time are marked late.
+
+## 4. Work From Home
+Employees may request up to 2 work-from-home days per week, subject to manager approval.
+
+## 5. Absence
+Employees who are absent without prior approval must notify their reporting manager as soon as possible.
+
+## 6. Attendance Correction
+Attendance correction requests must be submitted to HR within 3 working days of the discrepancy.

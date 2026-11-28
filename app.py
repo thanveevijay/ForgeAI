@@ -412,13 +412,8 @@ if page == "🔨  Build an agent":
             accept_multiple_files=True,
         )
 
-        c1, c2 = st.columns(2)
-        with c1:
-            interactive = st.checkbox("💬 Ask clarification questions", value=True,
-                help="Factory asks up to 5 clarifying questions before building.")
-        with c2:
-            skip_opt = st.checkbox("⚡ Skip optimiser (faster)", value=False,
-                help="Skip the 3-pass optimisation loop. Use for quick demos.")
+        skip_opt = st.checkbox("⚡ Skip optimiser (faster)", value=False,
+            help="Skip the 3-pass optimisation loop. Use for quick demos.")
 
         run_clicked = st.button("▶  Run ForgeAI", type="primary", use_container_width=True)
 
@@ -468,8 +463,8 @@ if page == "🔨  Build an agent":
                    "--brief", brief.strip(),
                    "--docs",  str(docs_dir.resolve()),
                    "--out-dir", str(run_dir.resolve())]
-            if interactive: cmd.append("--interactive")
-            if skip_opt:    cmd.append("--skip-opt")
+            if skip_opt:
+                cmd.append("--skip-opt")
 
             prog = st.progress(0, text="🚀 Starting ForgeAI…")
             with st.spinner("Building and evaluating — please wait…"):

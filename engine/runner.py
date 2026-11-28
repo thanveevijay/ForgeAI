@@ -36,7 +36,8 @@ class AgentRunner:
         self.chunks = []
         self.document_paths = []
         for item in self.definition.get("documents", []):
-            path = Path(item)
+            normalized = str(item).replace("\\", "/")
+            path = Path(normalized)
             if not path.is_absolute():
                 path = (self.definition_path.parent / path).resolve()
             self.document_paths.append(path)

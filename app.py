@@ -17,6 +17,14 @@ from engine.runner import AgentRunner
 ROOT      = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / "artifacts"
 
+# Sync Streamlit Cloud secrets into os.environ so LLMClient can read them
+try:
+    for _k in ("LLM_PROVIDER", "GROQ_API_KEY", "GROQ_MODEL", "OLLAMA_BASE_URL", "OLLAMA_MODEL"):
+        if _k in st.secrets and not os.getenv(_k):
+            os.environ[_k] = str(st.secrets[_k])
+except Exception:
+    pass
+
 # ── page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
     page_title="ForgeAI Factory",
@@ -243,10 +251,17 @@ def load_agent(path: str, mtime: float) -> AgentRunner:
 
 
 def find_agents() -> list[Path]:
-    return sorted(
-        (p.resolve() for p in ARTIFACTS.rglob("agent_definition*.json") if p.is_file()),
-        key=lambda p: p.stat().st_mtime, reverse=True,
-    )
+    valid: list[Path] = []
+    for p in ARTIFACTS.rglob("agent_definition*.json"):
+        if not p.is_file():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if data.get("documents"):
+                valid.append(p.resolve())
+        except Exception:
+            continue
+    return sorted(valid, key=lambda p: p.stat().st_mtime, reverse=True)
 
 
 def read_json(path: Path) -> dict[str, Any]:

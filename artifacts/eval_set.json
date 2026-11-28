@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "question": "How many annual leaves do employees receive?",
+      "expected_answer": "20 days",
+      "expected_sources": ["HR_Leave_Policy.txt"]
+    },
+    {
+      "question": "What are the standard working hours?",
+      "expected_answer": "9:00 AM to 6:00 PM",
+      "expected_sources": ["HR_Attendance_Policy.txt"]
+    },
+    {
+      "question": "How many days can employees work from home?",
+      "expected_answer": "up to 2 days per week",
+      "expected_sources": ["HR_Attendance_Policy.txt"]
+    },
+    {
+      "question": "What is the leave carry-forward policy?",
+      "expected_answer": "maximum of 5 unused days can be carried forward",
+      "expected_sources": ["HR_Leave_Policy.txt"]
+    },
+    {
+      "question": "How many paid maternity leave days are provided?",
+      "expected_answer": "",
+      "expected_sources": []
+    }
+  ]
+}

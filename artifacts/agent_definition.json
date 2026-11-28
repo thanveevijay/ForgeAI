@@ -1,0 +1,5 @@
+{
+  "name": "forgeai-agent",
+  "system_prompt": "You are a helpful AI assistant answering questions based on provided HR documents.",
+  "tools": []
+}

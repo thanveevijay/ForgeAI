@@ -1,0 +1,9 @@
+part_number,description,category,stock,unit_price_usd,supplier
+P-1001,Marine fuel filter,Engine,24,18.50,Harbor Supply
+P-1002,Impeller pump kit,Cooling,7,142.00,Bluewater Parts
+P-1003,Stainless hose clamp 50mm,Pipework,120,3.25,Harbor Supply
+P-1004,Emergency bilge pump,Electrical,2,385.00,Bluewater Parts
+P-1005,Deck floodlight LED,Electrical,15,76.40,Northstar Marine
+P-1006,Air compressor belt,Engine,0,29.90,Harbor Supply
+P-1007,Hydraulic oil filter,Hydraulics,11,24.75,Bluewater Parts
+P-1008,Fire hose nozzle 25mm,Safety,5,58.00,Northstar Marine

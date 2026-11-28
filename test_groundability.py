@@ -1,165 +1,169 @@
+def main():
 
-import os
+    import os
 
-from engine.document_loader import DocumentLoader
-from engine.chunking import TextChunker
-from engine.retriever import HybridRetriever
-from engine.groundability_guard import GroundabilityGuard
-
-
-# ==================================================
-# 1. LOAD DOCUMENTS
-# ==================================================
-
-print("\nLoading documents...")
-
-loader = DocumentLoader()
-chunker = TextChunker(chunk_size=400, overlap=80)
-
-all_chunks = []
-
-upload_folder = "data/uploads"
-
-for filename in os.listdir(upload_folder):
-
-    filepath = os.path.join(upload_folder, filename)
-
-    if os.path.isfile(filepath):
-
-        print(f"Loading: {filename}")
-
-        documents = loader.load_document(filepath)
-
-        chunks = chunker.split_documents(documents)
-
-        all_chunks.extend(chunks)
-
-print(f"\nTotal chunks created: {len(all_chunks)}")
+    from engine.document_loader import DocumentLoader
+    from engine.chunking import TextChunker
+    from engine.retriever import HybridRetriever
+    from engine.groundability_guard import GroundabilityGuard
 
 
-# ==================================================
-# 2. INITIALIZE AND INDEX RETRIEVER
-# ==================================================
+    # ==================================================
+    # 1. LOAD DOCUMENTS
+    # ==================================================
 
-print("\nInitializing Hybrid Retriever...")
+    print("\nLoading documents...")
 
-retriever = HybridRetriever()
+    loader = DocumentLoader()
+    chunker = TextChunker(chunk_size=400, overlap=80)
 
-retriever.index_documents(all_chunks)
+    all_chunks = []
 
-print("Documents successfully indexed!")
+    upload_folder = "data/uploads"
 
+    for filename in os.listdir(upload_folder):
 
-# ==================================================
-# 3. INITIALIZE GROUNDABILITY GUARD
-# ==================================================
+        filepath = os.path.join(upload_folder, filename)
 
-guard = GroundabilityGuard(retriever)
+        if os.path.isfile(filepath):
 
+            print(f"Loading: {filename}")
 
-# ==================================================
-# 4. TEST TOPICS
-# ==================================================
+            documents = loader.load_document(filepath)
 
-topics = [
-    "Annual leave entitlement",
-    "Maternity leave entitlement",
-    "Employee attendance policy",
-    "Company health insurance coverage"
-]
+            chunks = chunker.split_documents(documents)
+
+            all_chunks.extend(chunks)
+
+    print(f"\nTotal chunks created: {len(all_chunks)}")
 
 
-# ==================================================
-# 5. ATTENDANCE RETRIEVAL DEBUG
-# ==================================================
+    # ==================================================
+    # 2. INITIALIZE AND INDEX RETRIEVER
+    # ==================================================
 
-print("\n")
-print("=" * 65)
-print("ATTENDANCE RETRIEVAL DEBUG")
-print("=" * 65)
+    print("\nInitializing Hybrid Retriever...")
 
-debug_chunks = retriever.search(
-    "Employee attendance policy",
-    top_k=8
-)
+    retriever = HybridRetriever()
 
-if not debug_chunks:
+    retriever.index_documents(all_chunks)
 
-    print("No chunks retrieved for attendance policy.")
-
-else:
-
-    for i, chunk in enumerate(debug_chunks, start=1):
-
-        metadata = chunk.get("metadata", {})
-
-        print(f"\nCHUNK {i}")
-        print("-" * 50)
-
-        print("SOURCE:", metadata.get("source", "Unknown"))
-
-        print("SECTION:", metadata.get("section", "General"))
-
-        print("CONTENT:")
-        print(chunk.get("content", ""))
-
-        print("RETRIEVAL SCORE:", chunk.get("score", "N/A"))
-
-print("\n" + "=" * 65)
+    print("Documents successfully indexed!")
 
 
-# ==================================================
-# 6. RUN GROUNDABILITY ASSESSMENT
-# ==================================================
+    # ==================================================
+    # 3. INITIALIZE GROUNDABILITY GUARD
+    # ==================================================
 
-print("\nRunning Groundability Assessment...")
-
-report = guard.assess_topics(topics)
+    guard = GroundabilityGuard(retriever)
 
 
-# ==================================================
-# 7. DISPLAY ASSESSMENT REPORT
-# ==================================================
+    # ==================================================
+    # 4. TEST TOPICS
+    # ==================================================
 
-print("\n")
-print("=" * 65)
-print("FORGEAI - GROUNDABILITY ASSESSMENT REPORT")
-print("=" * 65)
+    topics = [
+        "Annual leave entitlement",
+        "Maternity leave entitlement",
+        "Employee attendance policy",
+        "Company health insurance coverage"
+    ]
 
-for result in report["results"]:
 
-    print(f"\nTOPIC: {result['topic']}")
+    # ==================================================
+    # 5. ATTENDANCE RETRIEVAL DEBUG
+    # ==================================================
 
-    print(f"STATUS: {result['status'].upper()}")
+    print("\n")
+    print("=" * 65)
+    print("ATTENDANCE RETRIEVAL DEBUG")
+    print("=" * 65)
 
-    print(f"REASON: {result['reason']}")
+    debug_chunks = retriever.search(
+        "Employee attendance policy",
+        top_k=8
+    )
 
-    evidence = result.get("evidence")
+    if not debug_chunks:
 
-    if evidence:
-
-        print(f"SOURCE: {evidence['source']}")
-
-        print(f"SECTION: {evidence['section']}")
-
-        print(f"EVIDENCE: {evidence['quote']}")
+        print("No chunks retrieved for attendance policy.")
 
     else:
 
-        print("SOURCE: Not available")
+        for i, chunk in enumerate(debug_chunks, start=1):
 
-        print("EVIDENCE: No verifiable evidence found")
+            metadata = chunk.get("metadata", {})
 
-    print("-" * 65)
+            print(f"\nCHUNK {i}")
+            print("-" * 50)
+
+            print("SOURCE:", metadata.get("source", "Unknown"))
+
+            print("SECTION:", metadata.get("section", "General"))
+
+            print("CONTENT:")
+            print(chunk.get("content", ""))
+
+            print("RETRIEVAL SCORE:", chunk.get("score", "N/A"))
+
+    print("\n" + "=" * 65)
 
 
-# ==================================================
-# 8. DISPLAY SUMMARY
-# ==================================================
+    # ==================================================
+    # 6. RUN GROUNDABILITY ASSESSMENT
+    # ==================================================
 
-print("\nSUMMARY:")
+    print("\nRunning Groundability Assessment...")
 
-print(report["summary"])
+    report = guard.assess_topics(topics)
 
-print("\nGroundability assessment completed!")
-print("=" * 65)
+
+    # ==================================================
+    # 7. DISPLAY ASSESSMENT REPORT
+    # ==================================================
+
+    print("\n")
+    print("=" * 65)
+    print("FORGEAI - GROUNDABILITY ASSESSMENT REPORT")
+    print("=" * 65)
+
+    for result in report["results"]:
+
+        print(f"\nTOPIC: {result['topic']}")
+
+        print(f"STATUS: {result['status'].upper()}")
+
+        print(f"REASON: {result['reason']}")
+
+        evidence = result.get("evidence")
+
+        if evidence:
+
+            print(f"SOURCE: {evidence['source']}")
+
+            print(f"SECTION: {evidence['section']}")
+
+            print(f"EVIDENCE: {evidence['quote']}")
+
+        else:
+
+            print("SOURCE: Not available")
+
+            print("EVIDENCE: No verifiable evidence found")
+
+        print("-" * 65)
+
+
+    # ==================================================
+    # 8. DISPLAY SUMMARY
+    # ==================================================
+
+    print("\nSUMMARY:")
+
+    print(report["summary"])
+
+    print("\nGroundability assessment completed!")
+    print("=" * 65)
+
+if __name__ == '__main__':
+    main()

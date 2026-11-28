@@ -1,0 +1,211 @@
+{
+  "created_at": "2026-11-28T15:54:42.270318+00:00",
+  "brief": "Answer ship-spares stock, price, supplier, and lead-time questions; calculate order totals when asked.",
+  "groundability_summary": {
+    "total_topics": 4,
+    "supported": 0,
+    "partially_supported": 3,
+    "unsupported": 1
+  },
+  "groundability": [
+    {
+      "topic": "Stock",
+      "status": "partially_supported",
+      "reason": "The provided evidence directly supports the existence of stock items, but does not provide information about the availability or confirmation process.",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Price",
+      "status": "partially_supported",
+      "reason": "Direct evidence of price is provided in the evidence",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        }
+      ],
+      "missing_aspects": [
+        "No direct evidence of price for all requested items"
+      ],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Supplier",
+      "status": "partially_supported",
+      "reason": "Direct evidence of a supplier is provided in the evidence list.",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0010",
+          "source": "supplier_terms.txt",
+          "section": "Unsectioned",
+          "sentence": "Items with zero stock require supplier confirmation before an availability date can be quoted."
+        },
+        {
+          "id": "E0015",
+          "source": "supplier_terms.txt",
+          "section": "Unsectioned",
+          "sentence": "Delivery dates depend on destination and are not guaranteed by the supplier."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Lead-time",
+      "status": "unsupported",
+      "reason": "No evidence provided for Lead-time topic.",
+      "evidence": [],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    }
+  ],
+  "audience_applicability": {
+    "status": "not_applicable",
+    "reason": "No audience-specific policy applicability check was required.",
+    "evidence": []
+  },
+  "warnings": []
+}

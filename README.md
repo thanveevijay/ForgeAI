@@ -1,115 +1,79 @@
 # ForgeAI Factory
 
-**ForgeAI** is a self‑contained, end‑to‑end pipeline that, given a brief and a collection of source documents, automatically builds a functional AI agent, evaluates it against a deterministic test suite, optimises it, and produces an honest report.
+ForgeAI turns a short agent brief and a folder of PDF, TXT, or CSV sources into an inspectable agent definition, an evidence-backed evaluation set, a scorecard, a bounded optimization log, and a final report.
 
-## Table of Contents
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Running the Full Pipeline](#running-the-full-pipeline)
-- [Adding New Demos](#adding-new-demos)
-- [Development & Testing](#development--testing)
-- [Packaging & Installation](#packaging--installation)
-- [Continuous Integration](#continuous-integration)
-- [License](#license)
+## Requirements
 
-## Features
-- **Automatic agent generation** (tool selection, system prompt creation)
-- **Deterministic evaluation** of answers against an evaluation set (Milestone 4)
-- **Critic‑Optimizer loop** that proposes and applies fixes (Milestone 5)
-- **Honest markdown report** summarising scores, optimizer iterations and detailed case results (Milestone 6)
-- **Minimal interactive runner** for manual queries (Milestone 7) – currently a lightweight stub that can be extended.
-- **Orchestrator (`forge_factory.py`)** tying all stages together (Milestone 8)
-- **Full documentation, packaging and CI** (Milestone 9)
-- **Two demo runs** (HR policy & a generic spare‑parts example) (Milestone 10)
+- Python 3.10 or newer
+- A reachable OpenAI-compatible model endpoint (Ollama by default; Groq is supported)
+- Dependencies from `requirements.txt`
 
-## Project Structure
-```
-ForgeAI/
-├─ engine/                 # Core pipeline modules
-│   ├─ agent_generator.py
-│   ├─ eval_generator.py
-│   ├─ judge.py
-│   ├─ optimizer.py
-│   ├─ reporter.py
-│   ├─ runner.py           # Minimal stub used by the judge
-│   └─ tests/…
-├─ tools/                  # Example tool implementations
-├─ artifacts/              # Generated artifacts (eval set, reports, etc.)
-│   ├─ eval_set.json
-│   ├─ agent_definition.json
-│   └─ ...
-├─ demo/                   # Demo datasets (Milestone 10)
-│   ├─ hr/ …
-│   └─ spares/ …
-├─ .github/workflows/ci.yml
-├─ requirements.txt
-├─ pyproject.toml
-└─ README.md               # THIS FILE
-```
+Configure `.env` with `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`; or set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL`. Keep credentials out of commits.
 
-## Quick Start
-1. **Activate the virtual environment** (already created in the repo):
-   ```powershell
-   .\venv\Scripts\Activate.ps1   # PowerShell
-   # or
-   .\venv\Scripts\activate.bat   # cmd.exe
-   ```
-2. **Install dependencies** (only needed the first time or after changes):
-   ```powershell
-   pip install -r requirements.txt
-   ```
-3. **Run the unit‑test suite** to make sure everything is wired correctly:
-   ```powershell
-   python -m unittest discover -v
-   ```
-   All tests should pass.
-
-## Running the Full Pipeline (Milestones 6‑8)
-The orchestrator will automatically:
-1. Run the deterministic judge on the evaluation set.
-2. Apply the optimizer loop.
-3. Generate the final markdown report.
+## Run the factory
 
 ```powershell
-python forge_factory.py \
-    --eval artifacts/eval_set.json \
-    --agent artifacts/agent_definition.json \
-    --out-dir artifacts/run1
-```
-The resulting files (judge report, optimizer logs, final report) will be placed under the `artifacts/run1/` directory.
-
-## Adding New Demos (Milestone 10)
-Create a new folder under `demo/` – e.g. `demo/mytopic/` – with:
-- `brief.txt` – free‑form description of the desired agent.
-- One or more source documents (`*.txt`, `*.pdf`, …).
-Then generate a new evaluation set (the repo already contains a helper `engine/eval_generator.py`) and run the pipeline pointing at the new assets.
-
-## Development & Testing
-- New tests belong in `engine/` or a dedicated `tests/` package.
-- Run the full suite with `python -m unittest discover -v`.
-- To lint the code you can install `ruff` (`pip install ruff`) and run `ruff check .`.
-
-## Packaging & Installation (Milestone 9)
-The project is packaged as a standard Python library. After cloning:
-```bash
-pip install .
-# or for editable development
-pip install -e .
-```
-The `pyproject.toml` defines the entry point `forge_factory:main` so you can also run:
-```bash
-forge_factory --eval artifacts/eval_set.json --agent artifacts/agent_definition.json
+pip install -r requirements.txt
+python forge_factory.py --brief "Answer leave and attendance questions for shore staff" --docs demo/hr/documents --out-dir artifacts/hr_run
 ```
 
-## Continuous Integration (Milestone 9)
-GitHub Actions automatically:
-1. Sets up Python 3.12.
-2. Restores a pip cache.
-3. Installs the package with `pip install -e .`.
-4. Executes the unit‑test suite.
-5. Runs a short end‑to‑end pipeline on the included HR demo and asserts that a final report is generated.
-The workflow file lives at `.github/workflows/ci.yml`.
+Add `--interactive` to ask up to five clarification questions. The factory writes intake requirements and transcript, document inventory, generated agent definition, evaluation set, initial and final scorecards, per-iteration optimizer logs, and `final_report.md` under the output directory.
 
-## License
-This project is released under the Apache 2.0 License – see the `LICENSE` file.
+Run one question against the generated definition:
+
+```powershell
+python -m engine.runner --agent artifacts/hr_run/agent_definition_optimized.json --question "How many annual leave days are provided?"
+```
+
+## Web UI
+
+Install the requirements and launch the local Streamlit interface:
+
+```powershell
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The UI has a factory page for uploading a brief and documents, plus a chat page for definitions already saved under `artifacts/`. A factory run starts only when you press **Run ForgeAI**; chat model calls start when you send a question.
+
+## Run tests
+
+```powershell
+python -m unittest discover -v
+```
+
+Diagnostic scripts named `test_*.py` are guarded so discovery imports them without running model or indexing demos.
+
+Replay an existing evaluation/definition pair with `--eval PATH --agent PATH`. The judge uses deterministic checks against expected facts and source names. Its score describes this eval set only; it is not a guarantee of general performance.
+
+## Demos
+
+Two deliberately different synthetic corpora are included:
+
+- `demo/hr/`: leave and attendance policies
+- `demo/spares/`: CSV parts catalog and supplier lead-time note
+
+Run both using the same factory:
+
+```powershell
+python forge_factory.py --brief "Answer leave and attendance questions for shore staff; refuse unsupported HR topics." --docs demo/hr/documents --out-dir artifacts/hr_demo_run
+python forge_factory.py --brief "Answer ship-spares stock, price, supplier, and lead-time questions; calculate order totals when asked." --docs demo/spares/documents --out-dir artifacts/spares_demo_run
+```
+
+The synthetic source provenance is recorded in `prompts/demo_synthesis.txt`. Generated run artifacts should be retained with each run so the definitions and scores can be audited.
+
+## Design and limits
+
+- Intake inspects the corpus and checks requested topics against extracted evidence. Unsupported requirements are recorded and added to the refusal scope.
+- Evaluation cases are generated from evidence sentences, not section headings. Exact expected facts and source filenames are retained for deterministic scoring. A committed prompt documents optional model-assisted question paraphrasing.
+- Retrieval currently uses lexical term overlap over the loaded source chunks. A production deployment should add a calibrated hybrid/vector retriever and evaluate it on a broader corpus.
+- Optimization is capped at three passes. It classifies misses and applies small retrieval or instruction changes, then reruns the same judge. It does not claim improvement unless the measured score increases.
+- Tool selection is recorded in the generated definition. Tools are not yet exposed as executable model function calls; tool-using briefs should be treated as a known limitation.
+
+## Repository layout
+
+- `engine/`: intake, document processing, generation, retrieval, judge, optimizer, and report code
+- `tools/`: CSV, calculator, weather, and date utility implementations
+- `demo/`: two synthetic input corpora and briefs
+- `artifacts/`: sample and generated outputs
+- `prompts/`: committed generation/provenance prompts

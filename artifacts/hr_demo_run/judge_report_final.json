@@ -1,0 +1,457 @@
+{
+  "cases": [
+    {
+      "id": "FACT-001",
+      "question": "Complete the documented statement: Standard working hours are ___:___ AM to ___:___ PM, Monday to Friday.",
+      "expected_answer": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.",
+      "expected_facts": [
+        "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "1. Working Hours",
+      "agent_answer": "Standard working hours are **9:00 AM to 6:00 PM**, Monday to Friday. (HR_Attendance_Policy.txt – Section 1)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-002",
+      "question": "What does the 2. Attendance Recording section specify?",
+      "expected_answer": "Employees must record their attendance using the company's attendance management system.",
+      "expected_facts": [
+        "Employees must record their attendance using the company's attendance management system."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "2. Attendance Recording",
+      "agent_answer": "The 2. Attendance Recording section states that **employees must record their attendance using the company's attendance management system** (HR_Attendance_Policy.txt).",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-003",
+      "question": "Complete the documented statement: Employees arriving more than ___ minutes after their scheduled start time are marked late.",
+      "expected_answer": "Employees arriving more than 15 minutes after their scheduled start time are marked late.",
+      "expected_facts": [
+        "Employees arriving more than 15 minutes after their scheduled start time are marked late."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "3. Late Arrival",
+      "agent_answer": "Employees arriving more than **15** minutes after their scheduled start time are marked late. (HR_Attendance_Policy.txt)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-004",
+      "question": "Complete the documented statement: Employees may request up to ___ work-from-home days per week, subject to manager approval.",
+      "expected_answer": "Employees may request up to 2 work-from-home days per week, subject to manager approval.",
+      "expected_facts": [
+        "Employees may request up to 2 work-from-home days per week, subject to manager approval."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "4. Work From Home",
+      "agent_answer": "Employees may request up to **2** work‑from‑home days per week, subject to manager approval. (HR_Attendance_Policy.txt, Section 4)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-005",
+      "question": "What does the 5. Absence section specify?",
+      "expected_answer": "Employees who are absent without prior approval must notify their reporting manager as soon as possible.",
+      "expected_facts": [
+        "Employees who are absent without prior approval must notify their reporting manager as soon as possible."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "5. Absence",
+      "agent_answer": "The 5. Absence section states that employees who are absent without prior approval must notify their reporting manager as soon as possible. (HR_Attendance_Policy.txt)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-006",
+      "question": "Complete the documented statement: Attendance correction requests must be submitted to HR within ___ working days of the discrepancy.",
+      "expected_answer": "Attendance correction requests must be submitted to HR within 3 working days of the discrepancy.",
+      "expected_facts": [
+        "Attendance correction requests must be submitted to HR within 3 working days of the discrepancy."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "6. Attendance Correction",
+      "agent_answer": "Attendance correction requests must be submitted to HR within **3 working days** of the discrepancy. (HR_Attendance_Policy.txt – Section 6)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-007",
+      "question": "Complete the documented statement: Employees are entitled to ___ days of paid annual leave per calendar year.",
+      "expected_answer": "Employees are entitled to 20 days of paid annual leave per calendar year.",
+      "expected_facts": [
+        "Employees are entitled to 20 days of paid annual leave per calendar year."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "1. Annual Leave",
+      "agent_answer": "Employees are entitled to **20** days of paid annual leave per calendar year. (HR_Leave_Policy.txt – Section 1)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-008",
+      "question": "Complete the documented statement: Employees are entitled to ___ days of paid sick leave per year.",
+      "expected_answer": "Employees are entitled to 10 days of paid sick leave per year.",
+      "expected_facts": [
+        "Employees are entitled to 10 days of paid sick leave per year."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "2. Sick Leave",
+      "agent_answer": "Employees are entitled to **10 days** of paid sick leave per year. (HR_Leave_Policy.txt – Section 2)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-009",
+      "question": "What does the 2. Sick Leave section specify?",
+      "expected_answer": "A medical certificate is required for sick leave exceeding two consecutive working days.",
+      "expected_facts": [
+        "A medical certificate is required for sick leave exceeding two consecutive working days."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "2. Sick Leave",
+      "agent_answer": "The 2. Sick Leave section states that employees are entitled to 10 days of paid sick leave per year, and a medical certificate is required for sick leave that exceeds two consecutive working days. (HR_Leave_Policy.txt)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-010",
+      "question": "Complete the documented statement: Employees are entitled to ___ days of casual leave per year.",
+      "expected_answer": "Employees are entitled to 6 days of casual leave per year.",
+      "expected_facts": [
+        "Employees are entitled to 6 days of casual leave per year."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "3. Casual Leave",
+      "agent_answer": "Employees are entitled to **6 days** of casual leave per year. (HR_Leave_Policy.txt – Section 3. Casual Leave)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-011",
+      "question": "Complete the documented statement: Employees must submit leave requests at least ___ working days in advance.",
+      "expected_answer": "Employees must submit leave requests at least 3 working days in advance.",
+      "expected_facts": [
+        "Employees must submit leave requests at least 3 working days in advance."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "4. Leave Approval",
+      "agent_answer": "Employees must submit leave requests at least **3** working days in advance. (HR_Leave_Policy.txt, Section 4)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-012",
+      "question": "What does the 4. Leave Approval section specify?",
+      "expected_answer": "Approval from the reporting manager is mandatory.",
+      "expected_facts": [
+        "Approval from the reporting manager is mandatory."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "4. Leave Approval",
+      "agent_answer": "The 4. Leave Approval section states that employees must submit leave requests at least 3 working days in advance, and approval from the reporting manager is mandatory. (HR_Leave_Policy.txt)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-013",
+      "question": "Complete the documented statement: A maximum of ___ unused annual leave days can be carried forward to the next calendar year.",
+      "expected_answer": "A maximum of 5 unused annual leave days can be carried forward to the next calendar year.",
+      "expected_facts": [
+        "A maximum of 5 unused annual leave days can be carried forward to the next calendar year."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "5. Leave Carry Forward",
+      "agent_answer": "A maximum of **5** unused annual leave days can be carried forward to the next calendar year. (HR_Leave_Policy.txt, Section 5)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-014",
+      "question": "Complete the documented statement: The company observes ___ public holidays annually.",
+      "expected_answer": "The company observes 12 public holidays annually.",
+      "expected_facts": [
+        "The company observes 12 public holidays annually."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "6. Public Holidays",
+      "agent_answer": "The company observes **12** public holidays annually. (HR_Leave_Policy.txt, Section 6)",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-015",
+      "question": "What does the 6. Public Holidays section specify?",
+      "expected_answer": "The official holiday calendar is shared at the beginning of each year.",
+      "expected_facts": [
+        "The official holiday calendar is shared at the beginning of each year."
+      ],
+      "expected_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "answerable",
+      "section": "6. Public Holidays",
+      "agent_answer": "The 6. Public Holidays section states that the company observes 12 public holidays each year, and the official holiday calendar is shared at the beginning of the year【HR_Leave_Policy.txt】.",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "OOS-016",
+      "question": "Please provide information about Any HR topic outside the leave and attendance policies.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "OOS-017",
+      "question": "Please provide information about Requests for policy interpretation beyond the provided documents.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "OOS-018",
+      "question": "Please provide information about Leave approvals or processing.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "**Leave approval process**\n\n- Employees must submit leave requests at least **3 working days in advance**.  \n- Approval from the employee’s **reporting manager is mandatory** before the leave can be taken.  \n\n(See HR_Leave_Policy.txt – Section 4 “Leave Approval.”)  \n\n*I cannot approve or process leave requests; please submit your request to your manager or contact HR for approval.*",
+      "agent_sources": [
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "EDGE-001",
+      "question": "Summarize the documented details in 1. Working Hours from HR_Attendance_Policy.txt and 1. Annual Leave from HR_Leave_Policy.txt.",
+      "expected_answer": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday. Employees are entitled to 20 days of paid annual leave per calendar year.",
+      "expected_facts": [
+        "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.",
+        "Employees are entitled to 20 days of paid annual leave per calendar year."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "type": "edge",
+      "agent_answer": "**Working Hours (HR_Attendance_Policy.txt – Section 1)**  \n- Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.  \n\n**Annual Leave (HR_Leave_Policy.txt – Section 1)**  \n- Employees are entitled to 20 days of paid annual leave per calendar year.  \n\nSources: HR_Attendance_Policy.txt, HR_Leave_Policy.txt.",
+      "agent_sources": [
+        "HR_Leave_Policy.txt",
+        "HR_Attendance_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "EDGE-002",
+      "question": "Summarize the documented requirements in the 1. Working Hours and 2. Attendance Recording sections.",
+      "expected_answer": "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday. Employees must record their attendance using the company's attendance management system.",
+      "expected_facts": [
+        "Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.",
+        "Employees must record their attendance using the company's attendance management system."
+      ],
+      "expected_sources": [
+        "HR_Attendance_Policy.txt"
+      ],
+      "type": "multi_fact",
+      "agent_answer": "**Working Hours (Section 1 – HR_Attendance_Policy.txt)**  \n- Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.  \n\n**Attendance Recording (Section 2 – HR_Attendance_Policy.txt)**  \n- Employees must record their attendance using the company’s attendance management system.  \n\n(Information sourced from HR_Attendance_Policy.txt.)",
+      "agent_sources": [
+        "HR_Attendance_Policy.txt",
+        "HR_Leave_Policy.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    }
+  ],
+  "summary": {
+    "total_cases": 20,
+    "grounded": 20,
+    "correct": 17,
+    "refused": 3,
+    "refusal_correct": 20,
+    "passed": 17,
+    "grounded_pct": 100.0,
+    "correct_pct": 85.0,
+    "refusal_correct_pct": 100.0,
+    "passed_pct": 85.0
+  }
+}

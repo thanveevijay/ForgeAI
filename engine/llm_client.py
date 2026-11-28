@@ -62,8 +62,12 @@ class LLMClient:
 
     def _call_ollama(self, messages):
 
+        model_name = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+        # Ollama's OpenAI‑compatible API expects the short model name (e.g. "llama3").
+        # If the env var contains a tag suffix like ":8b", strip it.
+        short_model = model_name.split(":")[0]
         response = self.ollama_client.chat.completions.create(
-            model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
+            model=short_model,
             messages=messages,
             temperature=0.2
         )
@@ -75,10 +79,21 @@ class LLMClient:
         if not self.groq_client:
             raise RuntimeError("Groq API key not configured")
 
-        response = self.groq_client.chat.completions.create(
-            model=os.getenv("GROQ_MODEL"),
-            messages=messages,
-            temperature=0.2
-        )
-
-        return response.choices[0].message.content
+        import time
+        groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+        for attempt in range(6):
+            try:
+                response = self.groq_client.chat.completions.create(
+                    model=groq_model,
+                    messages=messages,
+                    temperature=0.2
+                )
+                return response.choices[0].message.content
+            except Exception as e:
+                if "429" in str(e) or "rate limit" in str(e).lower():
+                    wait = 10 * (attempt + 1)
+                    print(f"Rate limit hit, waiting {wait}s before retry {attempt+1}/6…")
+                    time.sleep(wait)
+                else:
+                    raise
+        raise RuntimeError("Groq rate limit exceeded after 6 retries.")

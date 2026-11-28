@@ -1,0 +1,1 @@
+Build a procurement assistant for ship maintenance staff. It should answer stock, part-number, supplier, unit-price, and lead-time questions from the catalog and supplier note. It may calculate line totals when a quantity is given. It must refuse to invent availability or quote details absent from the supplied records.

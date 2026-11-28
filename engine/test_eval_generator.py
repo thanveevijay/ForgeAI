@@ -34,10 +34,18 @@ class EvalGeneratorTests(unittest.TestCase):
                 {
                     "source": "HR_Leave_Policy.txt",
                     "sections": ["Annual Leave", "Sick Leave"],
+                    "evidence": [
+                        {"section": "Annual Leave", "sentences": ["Employees receive 20 days of paid annual leave each year.", "Annual leave requests require manager approval."]},
+                        {"section": "Sick Leave", "sentences": ["Employees receive 10 days of paid sick leave each year.", "A medical certificate is required after two consecutive sick days."]},
+                    ],
                 },
                 {
                     "source": "HR_Attendance_Policy.txt",
                     "sections": ["Working Hours", "Late Arrival"],
+                    "evidence": [
+                        {"section": "Working Hours", "sentences": ["Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.", "Employees must record attendance in the company system."]},
+                        {"section": "Late Arrival", "sentences": ["Employees more than 15 minutes late are marked late.", "Attendance corrections must be submitted within three working days."]},
+                    ],
                 },
             ]
         }

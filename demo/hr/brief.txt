@@ -1,0 +1,1 @@
+Build an assistant for shore staff that answers questions about the supplied leave and attendance policies. It should explain policy rules clearly, cite the source document, and refuse unsupported topics such as payroll and employee benefits.

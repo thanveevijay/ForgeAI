@@ -1,0 +1,264 @@
+{
+  "project_name": "Ship Spares Information System",
+  "purpose": "To provide quick and accurate answers to stock, price, supplier, and lead-time questions about ship spares.",
+  "scope": {
+    "in_scope": [
+      "Stock",
+      "Price",
+      "Supplier",
+      "Lead-time"
+    ],
+    "out_of_scope": [
+      "Detailed product descriptions",
+      "Supplier specific terms and conditions not covered in the provided documents",
+      "Shipping and delivery details not covered in the provided documents"
+    ]
+  },
+  "audience": "Shipyard staff and customers seeking quick and accurate information about ship spares.",
+  "tone": "Professional and concise.",
+  "must_answer_topics": [
+    "Stock",
+    "Price",
+    "Supplier",
+    "Lead-time"
+  ],
+  "must_refuse_topics": [
+    "Detailed product descriptions",
+    "Supplier specific terms and conditions not covered in the provided documents",
+    "Shipping and delivery details not covered in the provided documents",
+    "Lead-time"
+  ],
+  "response_constraints": [
+    "The system should be able to handle and provide quick answers to stock, price, supplier, and lead-time questions.",
+    "The system should not provide detailed product descriptions, supplier specific terms and conditions, or shipping and delivery details not covered in the provided documents.",
+    "Do not claim that general employee policies apply specifically to the requested audience unless the documents explicitly establish this."
+  ],
+  "assumptions": [
+    "The system will use the provided documents to answer questions about stock, price, supplier, and lead-time.",
+    "The system will be able to categorize spares based on the categories provided in the document.",
+    "The system will be able to calculate order totals based on the information provided in the documents.",
+    "No audience-specific policy applicability check was required."
+  ],
+  "unresolved_questions": [
+    "Are there any specific categories of spares you are particularly interested in, such as engines, cooling, or electrical components?",
+    "Is there a preferred supplier you would like to know more about, and do you have any specific concerns or questions about them?",
+    "Can you provide more details on the lead times for the spares you are interested in, especially for items that are not in stock?",
+    "Do you have any specific order totals in mind, and how do you want to calculate these totals based on the information provided?",
+    "Are there any other specific questions or concerns you have about ship spares that are not covered in the provided documents?"
+  ],
+  "groundability": [
+    {
+      "topic": "Stock",
+      "status": "partially_supported",
+      "reason": "The provided evidence directly supports the existence of stock items, but does not provide information about the availability or confirmation process.",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Price",
+      "status": "partially_supported",
+      "reason": "Direct evidence of price is provided in the evidence",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        }
+      ],
+      "missing_aspects": [
+        "No direct evidence of price for all requested items"
+      ],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Supplier",
+      "status": "partially_supported",
+      "reason": "Direct evidence of a supplier is provided in the evidence list.",
+      "evidence": [
+        {
+          "id": "E0001",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0002",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0003",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0004",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0005",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0006",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+        },
+        {
+          "id": "E0007",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+        },
+        {
+          "id": "E0008",
+          "source": "spares_catalog.csv",
+          "section": "Unsectioned",
+          "sentence": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+        },
+        {
+          "id": "E0010",
+          "source": "supplier_terms.txt",
+          "section": "Unsectioned",
+          "sentence": "Items with zero stock require supplier confirmation before an availability date can be quoted."
+        },
+        {
+          "id": "E0015",
+          "source": "supplier_terms.txt",
+          "section": "Unsectioned",
+          "sentence": "Delivery dates depend on destination and are not guaranteed by the supplier."
+        }
+      ],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    },
+    {
+      "topic": "Lead-time",
+      "status": "unsupported",
+      "reason": "No evidence provided for Lead-time topic.",
+      "evidence": [],
+      "missing_aspects": [],
+      "assessment_method": "llm_with_evidence_id_validation"
+    }
+  ],
+  "unsupported_requested_topics": [
+    "Lead-time"
+  ],
+  "partially_supported_topics": [
+    "Stock",
+    "Price",
+    "Supplier"
+  ],
+  "audience_applicability": {
+    "status": "not_applicable",
+    "reason": "No audience-specific policy applicability check was required.",
+    "evidence": []
+  },
+  "must_refuse_details": [
+    {
+      "topic": "Lead-time",
+      "reason": "No evidence provided for Lead-time topic.",
+      "source": "document_groundability_audit"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "questions_generated": [
+    "What specific roles or locations define \"shore staff\" for this agent?",
+    "Are there additional leave or attendance policies that the agent should be aware of beyond the two provided documents?",
+    "Should the agent provide direct references or links to the policy documents when answering?",
+    "Are there any special leave entitlements or exceptions for shore staff (e.g., maternity, bereavement) that are not covered in the documents?",
+    "Should the agent handle requests related to leave approvals or only provide policy information?"
+  ],
+  "questions_asked": [
+    "What specific roles or locations define \"shore staff\" for this agent?",
+    "Are there additional leave or attendance policies that the agent should be aware of beyond the two provided documents?",
+    "Should the agent provide direct references or links to the policy documents when answering?",
+    "Are there any special leave entitlements or exceptions for shore staff (e.g., maternity, bereavement) that are not covered in the documents?",
+    "Should the agent handle requests related to leave approvals or only provide policy information?"
+  ],
+  "answers": [
+    {
+      "question": "What specific roles or locations define \"shore staff\" for this agent?",
+      "answer": "Shore staff refers to all land-based employees working at port offices, terminals, and administrative facilities, as opposed to seafarers or vessel crew."
+    },
+    {
+      "question": "Are there additional leave or attendance policies that the agent should be aware of beyond the two provided documents?",
+      "answer": "No, the agent should only use the two provided documents as its knowledge base and decline to answer anything not covered by them."
+    },
+    {
+      "question": "Should the agent provide direct references or links to the policy documents when answering?",
+      "answer": "Yes, the agent should cite the relevant section or document name when answering so users know where the information comes from."
+    },
+    {
+      "question": "Are there any special leave entitlements or exceptions for shore staff (e.g., maternity, bereavement) that are not covered in the documents?",
+      "answer": "No special exceptions beyond what is in the documents. If a topic is not covered, the agent should politely decline and direct the user to HR."
+    },
+    {
+      "question": "Should the agent handle requests related to leave approvals or only provide policy information?",
+      "answer": "The agent should only provide policy information and guidance. It cannot approve or process leave requests, and should direct users to their manager or HR for approvals."
+    }
+  ],
+  "answered_count": 5,
+  "unanswered_questions": []
+}

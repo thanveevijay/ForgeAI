@@ -1,172 +1,120 @@
-# engine/optimizer.py
-"""Simple deterministic optimizer for the generated agent.
-It reads the judge report, identifies failure types, and produces a set of
-suggested modifications to the agent definition. The goal is to demonstrate a
-feedback loop (Milestone 5) without requiring complex model‑driven rewrites.
-"""
+"""Bounded critic/optimizer loop with typed failures and before/after scorecards."""
 
 import json
-import os
-from typing import List, Dict, Any
+import copy
+from pathlib import Path
+from typing import Any
+
+from engine.judge import judge, write_report
 
 
-def _load_report(path: str) -> Dict[str, Any]:
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def _score(report: dict[str, Any]) -> dict[str, Any]:
+    return dict(report.get("summary", {}))
 
 
-def _load_agent_def(path: str) -> Dict[str, Any]:
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def _save_agent_def(agent: Dict[str, Any], path: str) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(agent, f, indent=2, ensure_ascii=False)
-
-
-def _save_log(log: List[Dict[str, Any]], json_path: str, md_path: str) -> None:
-    """Write optimizer log as a dict with a ``log`` key to match reporter expectations."""
-    os.makedirs(os.path.dirname(json_path), exist_ok=True)
-    # Store as {"log": [...]} so reporter can access .get("log").
-    log_wrapper = {"log": log}
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(log_wrapper, f, indent=2, ensure_ascii=False)
-
-    # Simple markdown log for human consumption.
-    lines = ["# Optimizer Log", ""]
-    for i, entry in enumerate(log, 1):
-        lines.append(f"## Iteration {i}")
-        lines.append(f"- **Reason**: {entry.get('reason', 'N/A')}")
-        lines.append(f"- **Action**: {entry.get('action', 'N/A')}")
-        lines.append("")
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-    os.makedirs(os.path.dirname(json_path), exist_ok=True)
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(log, f, indent=2, ensure_ascii=False)
-
-    # Simple markdown log for human consumption.
-    lines = ["# Optimizer Log", ""]
-    for i, entry in enumerate(log, 1):
-        lines.append(f"## Iteration {i}")
-        lines.append(f"- **Reason**: {entry.get('reason', 'N/A')}")
-        lines.append(f"- **Action**: {entry.get('action', 'N/A')}")
-        lines.append("")
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-
-def _suggest_optimizations(report: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Return a list of suggested changes based on judge failures.
-    Each suggestion is a dict with ``reason`` and ``action`` fields.  The
-    ``action`` is a simple description that the main optimizer will apply to
-    the agent definition (e.g., add missing sources to the retrieval config).
-    """
-    suggestions = []
+def _classifications(report: dict[str, Any]) -> dict[str, list[str]]:
+    failures: dict[str, list[str]] = {}
     for case in report.get("cases", []):
-        if not case.get("grounded"):
-            # Missing source – suggest adding the expected source list.
-            missing = [src for src in case.get("expected_sources", []) if src not in case.get("agent_sources", [])]
-            if missing:
-                suggestions.append({
-                    "reason": f"Un‑grounded answer for \"{case['question']}\"",
-                    "action": f"add_missing_sources:{','.join(missing)}",
-                })
-        if not case.get("correct") and not case.get("refused"):
-            # Incorrect answer – suggest tweaking the prompt.
-            suggestions.append({
-                "reason": f"Incorrect answer for \"{case['question']}\"",
-                "action": "tweak_prompt",
-            })
-    return suggestions
+        category = case.get("failure_category")
+        if category:
+            failures.setdefault(category, []).append(case.get("id", case.get("question", "unknown")))
+    return failures
 
 
-def _apply_suggestion(agent_def: Dict[str, Any], suggestion: Dict[str, Any]) -> None:
-    """Mutate ``agent_def`` in‑place based on a single suggestion.
-    The optimizer currently supports two actions:
-    * ``add_missing_sources:<comma‑list>`` – ensures a top‑level ``required_sources``
-      list exists and appends any new entries.
-    * ``tweak_prompt`` – appends a comment to the system prompt indicating a
-      manual review is needed.
-    """
-    action = suggestion.get("action", "")
-    if action.startswith("add_missing_sources:"):
-        srcs = action.split(":", 1)[1].split(",") if ":" in action else []
-        srcs = [s.strip() for s in srcs if s.strip()]
-        agent_def.setdefault("required_sources", [])
-        for src in srcs:
-            if src not in agent_def["required_sources"]:
-                agent_def["required_sources"].append(src)
-    elif action == "tweak_prompt":
-        # Assume the agent definition has a ``system_prompt`` field.
-        prompt = agent_def.get("system_prompt", "")
-        note = "\n\n[Optimizer note: consider revising the prompt for better accuracy]"
-        if note not in prompt:
-            agent_def["system_prompt"] = prompt + note
-    # Additional actions can be added later.
+def _apply_targeted_fix(agent: dict[str, Any], failures: dict[str, list[str]]) -> list[dict[str, str]]:
+    changes = []
+    retrieval = agent.setdefault("retrieval", {})
+    if failures.get("retrieval_miss"):
+        old = int(retrieval.get("top_k", 4))
+        retrieval["top_k"] = min(old + 2, 10)
+        retrieval["min_relevance"] = max(0.0, float(retrieval.get("min_relevance", 0.08)) * 0.5)
+        changes.append({"category": "retrieval_miss", "what": f"top_k {old} -> {retrieval['top_k']}; lowered relevance threshold", "why": "Increase evidence recall for missed sources."})
+    prompt = str(agent.get("system_prompt", ""))
+    additions = []
+    if failures.get("hallucination"):
+        additions.append("Before answering, verify that every factual claim is directly supported by a retrieved sentence; omit unsupported details.")
+    if failures.get("wrong_refusal"):
+        additions.append("Refuse only when the request is out of scope or the retrieved evidence is insufficient; answer supported in-scope questions.")
+    if failures.get("prompt_defect"):
+        additions.append("Answer in your own concise words while preserving all expected factual details and citing the supporting source.")
+    for addition in additions:
+        if addition not in prompt:
+            prompt += "\n" + addition
+    if additions:
+        agent["system_prompt"] = prompt
+        categories = [c for c in ("hallucination", "wrong_refusal", "prompt_defect") if failures.get(c)]
+        for category in categories:
+            changes.append({"category": category, "what": additions.pop(0), "why": f"Target failure cases classified as {category}."})
+    return changes
 
 
-def optimize(judge_report_path: str, agent_def_path: str, *, max_iterations: int = 3) -> Dict[str, Any]:
-    """Run a deterministic optimizer loop.
-
-    Parameters
-    ----------
-    judge_report_path: path to the JSON report generated by ``engine.judge``.
-    agent_def_path: path to the original ``agent_definition.json``.
-    max_iterations: upper bound on how many improvement cycles to perform.
-
-    Returns
-    -------
-    dict with keys ``final_agent_def_path``, ``log_path_json``, ``log_path_md``.
-    """
-    report = _load_report(judge_report_path)
-    agent = _load_agent_def(agent_def_path)
-
-    log: List[Dict[str, Any]] = []
-    iteration = 0
-    while iteration < max_iterations:
-        iteration += 1
-        suggestions = _suggest_optimizations(report)
-        if not suggestions:
-            # Nothing to improve – stop early.
+def optimize(
+    judge_report_path: str,
+    agent_def_path: str,
+    *,
+    eval_set_path: str | None = None,
+    out_dir: str | None = None,
+    max_iterations: int = 3,
+) -> dict[str, str]:
+    max_iterations = min(max(0, int(max_iterations)), 3)
+    base_report = json.loads(Path(judge_report_path).read_text(encoding="utf-8"))
+    if not eval_set_path:
+        raise ValueError("eval_set_path is required to rerun and score each optimization pass")
+    folder = Path(out_dir or Path(judge_report_path).parent)
+    folder.mkdir(parents=True, exist_ok=True)
+    agent = json.loads(Path(agent_def_path).read_text(encoding="utf-8"))
+    current_report = base_report
+    best_report = base_report
+    best_agent = copy.deepcopy(agent)
+    best_pass = 0
+    log = []
+    optimized_path = folder / "agent_definition_optimized.json"
+    for iteration in range(1, max_iterations + 1):
+        failures = _classifications(current_report)
+        if not failures:
             break
-        # Apply all suggestions for this iteration.
-        for sug in suggestions:
-            _apply_suggestion(agent, sug)
-        # Record what we did.
-        log.append({"iteration": iteration, "suggestions": suggestions, "reason": "auto‑derived from judge failures"})
-        # Re‑run the judge to see if things improved – for simplicity we skip
-        # re‑execution and just break after one pass in this deterministic mock.
-        # In a full implementation we would invoke ``engine.judge`` again here.
-        break
-
-    # Write out the updated agent definition.
-    opt_agent_path = os.path.splitext(agent_def_path)[0] + "_optimized.json"
-    _save_agent_def(agent, opt_agent_path)
-
-    # Write optimizer logs.
-    log_json = os.path.join(os.path.dirname(judge_report_path), "optimizer_log.json")
-    log_md = os.path.join(os.path.dirname(judge_report_path), "optimizer_log.md")
-    _save_log(log, log_json, log_md)
-
+        changes = _apply_targeted_fix(agent, failures)
+        if not changes:
+            break
+        optimized_path.write_text(json.dumps(agent, ensure_ascii=False, indent=2), encoding="utf-8")
+        before = _score(current_report)
+        current_report = judge(eval_set_path, str(optimized_path))
+        after = _score(current_report)
+        log.append({
+            "iteration": iteration,
+            "failures_by_category": failures,
+            "changes": changes,
+            "score_before": before,
+            "score_after": after,
+            "improved": after.get("passed", 0) > before.get("passed", 0),
+        })
+        write_report(
+            current_report,
+            str(folder / f"judge_report_iteration_{iteration:02d}.json"),
+            str(folder / f"scorecard_iteration_{iteration:02d}.md"),
+        )
+        write_report(current_report, str(folder / "judge_report_final.json"), str(folder / "scorecard_final.md"))
+        if after.get("passed", 0) > _score(best_report).get("passed", 0):
+            best_report = current_report
+            best_agent = copy.deepcopy(agent)
+            best_pass = iteration
+    # Keep the best measured definition, even if a later edit regressed.
+    optimized_path.write_text(json.dumps(best_agent, ensure_ascii=False, indent=2), encoding="utf-8")
+    final_report_path = folder / "judge_report_final.json"
+    final_scorecard_path = folder / "scorecard_final.md"
+    write_report(best_report, str(final_report_path), str(final_scorecard_path))
+    log_json, log_md = folder / "optimizer_log.json", folder / "optimizer_log.md"
+    log_json.write_text(json.dumps({"best_iteration": best_pass, "best_stage": "initial" if best_pass == 0 else f"iteration_{best_pass}", "log": log}, ensure_ascii=False, indent=2), encoding="utf-8")
+    lines = ["# Optimizer Iteration Log", ""]
+    for entry in log:
+        lines.extend([f"## Iteration {entry['iteration']}", f"- Failure categories: {', '.join(entry['failures_by_category'])}", f"- Passed: {entry['score_before'].get('passed', 0)} -> {entry['score_after'].get('passed', 0)}", f"- Improved: {entry['improved']}"])
+        lines.extend(f"- {change['category']}: {change['what']} ({change['why']})" for change in entry["changes"])
+        lines.append("")
+    log_md.write_text("\n".join(lines), encoding="utf-8")
     return {
-        "final_agent_def_path": opt_agent_path,
-        "log_path_json": log_json,
-        "log_path_md": log_md,
+        "final_agent_def_path": str(optimized_path),
+        "log_path_json": str(log_json),
+        "log_path_md": str(log_md),
+        "final_report_path": str(final_report_path),
+        "best_iteration": str(best_pass),
     }
-
-
-if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser(description="Run a deterministic optimizer loop based on a judge report.")
-    parser.add_argument("--judge", required=True, help="Path to judge_report.json")
-    parser.add_argument("--agent", required=True, help="Path to original agent_definition.json")
-    parser.add_argument("--out-dir", default="artifacts", help="Directory to write optimized agent and logs")
-    args = parser.parse_args()
-
-    result = optimize(args.judge, args.agent)
-    print("Optimizer finished. Results:")
-    print(json.dumps(result, indent=2))

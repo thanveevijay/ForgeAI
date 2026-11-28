@@ -1,0 +1,56 @@
+{
+  "supported_formats": [
+    ".csv",
+    ".pdf",
+    ".txt"
+  ],
+  "file_count": 2,
+  "loaded_records_or_pages": 9,
+  "section_count": 2,
+  "chunk_count": 10,
+  "documents": [
+    {
+      "source": "spares_catalog.csv",
+      "type": "csv",
+      "records_or_pages": 8,
+      "sections": [],
+      "preview": "part_number: P-1001 description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+      "evidence": [
+        {
+          "section": "General",
+          "sentences": [
+            "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+            "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts",
+            "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply",
+            "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts",
+            "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine",
+            "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply",
+            "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts",
+            "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "supplier_terms.txt",
+      "type": "txt",
+      "records_or_pages": 1,
+      "sections": [],
+      "preview": "Supplier Lead Times Harbor Supply Standard stocked items ship within 2 business days after order confirmation. Items with zero stock require supplier confirmation before an availability date can be quoted. Bluewater Parts In-stock items usually ship within 4 business days after order confirmation. The impeller pump kit is stocked at the regional warehouse. Northstar Marine Stocked items ship within 3 business days after order confirmation. Delive",
+      "evidence": [
+        {
+          "section": "General",
+          "sentences": [
+            "Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+            "Items with zero stock require supplier confirmation before an availability date can be quoted.",
+            "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation.",
+            "The impeller pump kit is stocked at the regional warehouse.",
+            "Northstar Marine Stocked items ship within 3 business days after order confirmation.",
+            "Marine Stocked items ship within 3 business days after order confirmation.",
+            "Delivery dates depend on destination and are not guaranteed by the supplier."
+          ]
+        }
+      ]
+    }
+  ]
+}

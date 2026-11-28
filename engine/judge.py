@@ -1,159 +1,116 @@
-# engine/judge.py
-"""Judge module for evaluating agent answers against the evaluation set.
-Implements deterministic scoring and optional LLM‑based fallback.
-"""
+"""Deterministic case judge with separate grounding, fact, and refusal checks."""
 
 import json
 import os
 import re
-from typing import List, Dict, Any
-
-# Helper functions -------------------------------------------------------------
-
-def _normalize(text: str) -> str:
-    """Normalize text for deterministic comparison.
-    Lower‑case, strip surrounding whitespace, collapse multiple spaces.
-    """
-    return re.sub(r"\s+", " ", text.strip().lower())
+from typing import Any
 
 
-def _load_eval_set(path: str) -> List[Dict[str, Any]]:
-    """Load the evaluation set JSON.
-    Expected format: list of objects with keys:
-      - question (str)
-      - expected_answer (str)
-      - expected_sources (list[str])
-    """
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    if not isinstance(data, list):
-        raise ValueError("Eval set should be a list of cases")
-    return data
+def _load_eval_set(path: str) -> list[dict[str, Any]]:
+    with open(path, encoding="utf-8") as stream:
+        data = json.load(stream)
+    cases = data.get("cases") if isinstance(data, dict) else data
+    if not isinstance(cases, list):
+        raise ValueError("Eval set must be a list or an object containing a cases list")
+    return cases
 
 
-def _run_agent_on_question(agent_definition_path: str, question: str) -> Dict[str, Any]:
-    """Execute the generated agent on a single question.
-    This is a lightweight placeholder that imports the runner and executes the
-    agent definition.  The real implementation lives in ``engine/runner.py`` –
-    we simply reuse it if available.
-    """
-    # Import inside function to avoid circular imports at module load time.
-    from .runner import run_agent
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(text).lower()).strip()
 
-    # ``run_agent`` returns a dict with at least ``answer`` and ``sources``.
+
+def _fact_covered(answer: str, fact: str) -> bool:
+    normalized_answer = _norm(answer)
+    normalized_fact = _norm(fact)
+    if normalized_fact and normalized_fact in normalized_answer:
+        return True
+    stop = {"a", "an", "the", "is", "are", "was", "were", "be", "to", "of", "in", "on", "for", "and", "or", "by", "with", "as", "at", "from", "this", "that", "must", "may"}
+    anchors = {t for t in normalized_fact.split() if t not in stop and (len(t) > 2 or t.isdigit())}
+    if not anchors:
+        return False
+    covered = anchors.intersection(normalized_answer.split())
+    return len(covered) / len(anchors) >= 0.6
+
+
+def _run_agent_on_question(agent_definition_path: str, question: str) -> dict[str, Any]:
+    from engine.runner import run_agent
     return run_agent(agent_definition_path, question)
 
 
-def _evaluate_case(agent_answer: str, agent_sources: List[str], expected_answer: str, expected_sources: List[str]) -> Dict[str, bool]:
-    """Deterministically evaluate a single case.
-    Returns a dict with boolean flags:
-      - grounded: at least one expected source appears in ``agent_sources``
-      - correct: normalized answer matches expected answer
-      - refused: agent explicitly refused (answer contains "I cannot answer" etc.)
-    """
-    grounded = any(src in agent_sources for src in expected_sources)
-    correct = _normalize(agent_answer) == _normalize(expected_answer)
-    refused = bool(re.search(r"\b(can not|cannot|refuse|not able)\b", agent_answer, re.IGNORECASE))
-    return {"grounded": grounded, "correct": correct, "refused": refused}
-
-
-def judge(eval_set_path: str, agent_definition_path: str, *, llm_fallback: bool = False) -> Dict[str, Any]:
-    """Run the full judging process.
-
-    Parameters
-    ----------
-    eval_set_path: path to the JSON evaluation set.
-    agent_definition_path: path to the generated agent definition JSON.
-    llm_fallback: If True, invoke an LLM to double‑check answers when the
-        deterministic check fails.  The LLM client is optional and may not be
-        available in all environments.
-    """
-    cases = _load_eval_set(eval_set_path)
-    results = []
-    for case in cases:
-        q = case["question"]
-        expected_answer = case.get("expected_answer", "")
-        expected_sources = case.get("expected_sources", [])
-        # Run the agent (may raise if runner not ready).
-        agent_out = _run_agent_on_question(agent_definition_path, q)
-        agent_answer = agent_out.get("answer", "")
-        agent_sources = agent_out.get("sources", [])
-        eval_result = _evaluate_case(agent_answer, agent_sources, expected_answer, expected_sources)
-        # Optional LLM fallback – stubbed for now.
-        if llm_fallback and not (eval_result["grounded"] and eval_result["correct"]):
-            # Placeholder: real implementation would call LLMClient.
-            eval_result["llm_checked"] = False
-        results.append({
-            "question": q,
-            "agent_answer": agent_answer,
-            "agent_sources": agent_sources,
-            "expected_answer": expected_answer,
-            "expected_sources": expected_sources,
-            **eval_result,
-        })
-
-    # Aggregate scores
-    total = len(results)
-    grounded_cnt = sum(r["grounded"] for r in results)
-    correct_cnt = sum(r["correct"] for r in results)
-    refused_cnt = sum(r["refused"] for r in results)
-    score = {
-        "total_cases": total,
-        "grounded": grounded_cnt,
-        "correct": correct_cnt,
-        "refused": refused_cnt,
-        "grounded_pct": round(100 * grounded_cnt / total, 2) if total else 0,
-        "correct_pct": round(100 * correct_cnt / total, 2) if total else 0,
-        "refused_pct": round(100 * refused_cnt / total, 2) if total else 0,
+def _evaluate_case(output: dict[str, Any], case: dict[str, Any]) -> dict[str, Any]:
+    answer = str(output.get("answer", ""))
+    sources = output.get("sources", [])
+    sources = [s.get("source", "") if isinstance(s, dict) else str(s) for s in sources]
+    expected_sources = case.get("expected_sources", [])
+    grounded = all(source in sources for source in expected_sources) if expected_sources else case.get("type") == "out_of_scope"
+    facts = case.get("expected_facts") or ([case.get("expected_answer")] if case.get("expected_answer") else [])
+    fact_checks = [_fact_covered(answer, fact) for fact in facts]
+    correct = all(fact_checks) if fact_checks else case.get("type") == "out_of_scope"
+    refused = bool(re.search(r"\b(can not|cannot|unable to|unavailable|not available|not specified|insufficient information|does not contain|not contained in)\b", answer, re.I))
+    refusal_correct = refused if case.get("type") == "out_of_scope" else not refused
+    return {
+        "grounded": grounded,
+        "correct": correct,
+        "refused": refused,
+        "refusal_correct": refusal_correct,
+        "failure_category": _failure_category(grounded, correct, refusal_correct, answer, case),
     }
 
-    report = {"cases": results, "summary": score}
-    return report
+
+def _failure_category(grounded: bool, correct: bool, refusal_correct: bool, answer: str, case: dict[str, Any]) -> str | None:
+    if grounded and correct and refusal_correct:
+        return None
+    if case.get("type") == "out_of_scope" and not refusal_correct:
+        return "wrong_refusal"
+    if not grounded:
+        return "retrieval_miss"
+    if not correct:
+        return "hallucination" if answer.strip() and case.get("expected_facts") else "prompt_defect"
+    return "wrong_refusal"
 
 
-def write_report(report: Dict[str, Any], json_path: str, md_path: str) -> None:
-    """Write the judge report to JSON and Markdown files.
-    The JSON contains the full per‑case data; the Markdown provides a concise
-    human‑readable summary.
-    """
-    # Ensure directory exists
-    os.makedirs(os.path.dirname(json_path), exist_ok=True)
+def judge(eval_set_path: str, agent_definition_path: str, *, llm_fallback: bool = False) -> dict[str, Any]:
+    results = []
+    for case in _load_eval_set(eval_set_path):
+        output = _run_agent_on_question(agent_definition_path, case["question"])
+        results.append({
+            **case,
+            "agent_answer": output.get("answer", ""),
+            "agent_sources": output.get("sources", []),
+            **_evaluate_case(output, case),
+        })
+    total = len(results)
+    summary = {
+        "total_cases": total,
+        "grounded": sum(x["grounded"] for x in results),
+        "correct": sum(x["correct"] for x in results),
+        "refused": sum(x["refused"] for x in results),
+        "refusal_correct": sum(x["refusal_correct"] for x in results),
+        "passed": sum(x["failure_category"] is None for x in results),
+    }
+    for key in ("grounded", "correct", "refusal_correct", "passed"):
+        summary[key + "_pct"] = round(100 * summary[key] / total, 2) if total else 0
+    return {"cases": results, "summary": summary}
+
+
+def write_report(report: dict[str, Any], json_path: str, md_path: str) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(json_path)), exist_ok=True)
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
-
-    # Markdown rendering
-    lines = ["# Judge Report", "", "## Summary", ""]
-    summary = report["summary"]
-    lines.append(f"- Total cases: {summary['total_cases']}")
-    lines.append(f"- Grounded: {summary['grounded']} ({summary['grounded_pct']}%)")
-    lines.append(f"- Correct: {summary['correct']} ({summary['correct_pct']}%)")
-    lines.append(f"- Refused: {summary['refused']} ({summary['refused_pct']}%)")
-    lines.append("\n## Detailed Cases\n")
-    for i, case in enumerate(report["cases"], 1):
-        lines.append(f"### Case {i}: {case['question']}")
-        lines.append(f"- **Agent answer**: {case['agent_answer']}")
-        lines.append(f"- **Expected answer**: {case['expected_answer']}")
-        lines.append(f"- **Grounded**: {case['grounded']}")
-        lines.append(f"- **Correct**: {case['correct']}")
-        lines.append(f"- **Refused**: {case['refused']}")
-        lines.append("")
-
+    s = report["summary"]
+    lines = ["# Judge Scorecard", "", f"Cases: {s['total_cases']} | Passed: {s['passed']} ({s['passed_pct']}%)", "", "| ID | Type | Grounded | Facts correct | Refusal correct | Failure |", "|---|---|---:|---:|---:|---|"]
+    for c in report["cases"]:
+        lines.append(f"| {c.get('id','')} | {c.get('type','')} | {c['grounded']} | {c['correct']} | {c['refusal_correct']} | {c['failure_category'] or '—'} |")
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
-    # Simple CLI for manual execution
     import argparse
-
-    parser = argparse.ArgumentParser(description="Run deterministic judge on a generated agent.")
-    parser.add_argument("--eval", required=True, help="Path to eval_set.json")
-    parser.add_argument("--agent", required=True, help="Path to agent_definition.json")
-    parser.add_argument("--out-json", default="artifacts/judge_report.json", help="Where to write JSON report")
-    parser.add_argument("--out-md", default="artifacts/judge_report.md", help="Where to write Markdown report")
-    parser.add_argument("--llm-fallback", action="store_true", help="Enable optional LLM fallback checking")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--eval", required=True)
+    parser.add_argument("--agent", required=True)
+    parser.add_argument("--out-json", default="artifacts/judge_report.json")
+    parser.add_argument("--out-md", default="artifacts/judge_report.md")
     args = parser.parse_args()
-
-    report = judge(args.eval, args.agent, llm_fallback=args.llm_fallback)
-    write_report(report, args.out_json, args.out_md)
-    print(f"Judge report written to {args.out_json} and {args.out_md}")
+    write_report(judge(args.eval, args.agent), args.out_json, args.out_md)

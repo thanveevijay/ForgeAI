@@ -297,9 +297,13 @@ class IntakeInterviewer:
         for section in self._sections:
             source = section["source"]
             heading = section["section"]
-            if source in grouped and heading != "Unsectioned":
-                if heading not in grouped[source]["sections"]:
+            if source in grouped:
+                if heading != "Unsectioned" and heading not in grouped[source]["sections"]:
                     grouped[source]["sections"].append(heading)
+                grouped[source].setdefault("evidence", []).append({
+                    "section": heading if heading != "Unsectioned" else "General",
+                    "sentences": list(section["sentences"]),
+                })
 
         return {
             "supported_formats": sorted(SUPPORTED_EXTENSIONS),

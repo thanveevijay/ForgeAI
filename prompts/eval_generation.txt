@@ -1,0 +1,5 @@
+Generate concise, answerable evaluation questions from the supplied evidence records.
+For every case, preserve the evidence sentence exactly in `expected_fact` and preserve
+its source identifier exactly. Do not use headings as facts. Do not introduce facts
+that are absent from the evidence. Prefer questions that require a concrete policy
+value or action. Return a JSON array of objects with `question` and `expected_fact`.

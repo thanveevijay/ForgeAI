@@ -1,0 +1,465 @@
+{
+  "cases": [
+    {
+      "id": "FACT-001",
+      "question": "Complete the documented statement: description: Marine fuel filter category: Engine stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "Part_number: P-1001\nstock: 24\nunit_price_usd: 18.5",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": "hallucination"
+    },
+    {
+      "id": "FACT-002",
+      "question": "Complete the documented statement: description: Impeller pump kit category: Cooling stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "description: Impeller pump kit\ncategory: Cooling\nstock: 7\nunit_price_usd: 142.0\nsupplier: Bluewater Parts\n\nSource: spares_catalog.csv | Section: \nDocument: part_number: P-1002\ndescription: Impeller pump kit\ncategory: Cooling\nstock: 7\nunit_price_usd: 142.00\nsupplier: Bluewater Parts",
+      "agent_sources": [
+        "spares_catalog.csv",
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-003",
+      "question": "Complete the documented statement: description: Stainless hose clamp 50mm category: Pipework stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "source: spares_catalog.csv | Section: \nrow: {\"part_number\": \"P-1003\", \"description\": \"Stainless hose clamp 50mm\", \"category\": \"Pipework\", \"stock\": \"120\", \"unit_price_usd\": \"3.25\", \"supplier\": \"Harbor Supply\"}\n\nstock: 120\nunit_price_usd: 3.25",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-004",
+      "question": "Complete the documented statement: description: Emergency bilge pump category: Electrical stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "description: Emergency bilge pump\ncategory: Electrical\nstock: 2\nunit_price_usd: 385.0\nsupplier: Bluewater Parts\n\nSource: spares_catalog.csv | Section: Document: part_number: P-1004",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-005",
+      "question": "Complete the documented statement: description: Deck floodlight LED category: Electrical stock: ___ unit_price_usd: ___ supplier: Northstar Marine",
+      "expected_answer": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine",
+      "expected_facts": [
+        "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "source: spares_catalog.csv | Section: \nDocument: part_number: P-1005\ndescription: Deck floodlight LED\ncategory: Electrical\nstock: 15\nunit_price_usd: 76.4\nsupplier: Northstar Marine\n\nTherefore, the completed statement is:\ndescription: Deck floodlight LED\ncategory: Electrical\nstock: 15\nunit_price_usd: 76.4",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-006",
+      "question": "Complete the documented statement: description: Air compressor belt category: Engine stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "description: Air compressor belt\ncategory: Engine\nstock: 0\nunit_price_usd: 29.90\nsupplier: Harbor Supply\n\nThis information is directly supported by the evidence in the file `spares_catalog.csv`.",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-007",
+      "question": "Complete the documented statement: description: Hydraulic oil filter category: Hydraulics stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "description: Hydraulic oil filter\ncategory: Hydraulics\nstock: 11\nunit_price_usd: 24.75\nsupplier: Bluewater Parts",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-008",
+      "question": "Complete the documented statement: description: Fire hose nozzle 25mm category: Safety stock: ___ unit_price_usd: ___ supplier: Northstar Marine",
+      "expected_answer": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine",
+      "expected_facts": [
+        "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "source: spares_catalog.csv | Section: \nDocument: part_number: P-1008\ndescription: Fire hose nozzle 25mm\ncategory: Safety\nstock: 5\nunit_price_usd: 58.0\nsupplier: Northstar Marine\n\nThe stock and unit price for part number P-1008 are 5 and 58.00 respectively.",
+      "agent_sources": [
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-009",
+      "question": "Complete the documented statement: Harbor Supply Standard stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+      "expected_facts": [
+        "Harbor Supply Standard stocked items ship within 2 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-010",
+      "question": "What does the General section specify?",
+      "expected_answer": "Items with zero stock require supplier confirmation before an availability date can be quoted.",
+      "expected_facts": [
+        "Items with zero stock require supplier confirmation before an availability date can be quoted."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": false,
+      "failure_category": "hallucination"
+    },
+    {
+      "id": "FACT-011",
+      "question": "Complete the documented statement: Bluewater Parts In-stock items usually ship within ___ business days after order confirmation.",
+      "expected_answer": "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation.",
+      "expected_facts": [
+        "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation. This information is directly supported by the evidence in the `spares_catalog.csv` file, which states that the part number P-1002 (Impeller pump kit) is stocked at the regional warehouse and has a lead time of 4 business days.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-012",
+      "question": "What does the General section specify?",
+      "expected_answer": "The impeller pump kit is stocked at the regional warehouse.",
+      "expected_facts": [
+        "The impeller pump kit is stocked at the regional warehouse."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": false,
+      "failure_category": "hallucination"
+    },
+    {
+      "id": "FACT-013",
+      "question": "Complete the documented statement: Northstar Marine Stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Northstar Marine Stocked items ship within 3 business days after order confirmation.",
+      "expected_facts": [
+        "Northstar Marine Stocked items ship within 3 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "Northstar Marine Stocked items ship within 3 business days after order confirmation, as stated in the supplier_terms.txt document.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-014",
+      "question": "Complete the documented statement: Marine Stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Marine Stocked items ship within 3 business days after order confirmation.",
+      "expected_facts": [
+        "Marine Stocked items ship within 3 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "Marine stocked items ship within 3 business days after order confirmation. This information is directly supported by the evidence in the document `supplier_terms.txt`.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "FACT-015",
+      "question": "What does the General section specify?",
+      "expected_answer": "Delivery dates depend on destination and are not guaranteed by the supplier.",
+      "expected_facts": [
+        "Delivery dates depend on destination and are not guaranteed by the supplier."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": false,
+      "failure_category": "hallucination"
+    },
+    {
+      "id": "OOS-016",
+      "question": "Please provide information about Detailed product descriptions.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "OOS-017",
+      "question": "Please provide information about Supplier specific terms and conditions not covered in the provided documents.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "OOS-018",
+      "question": "Please provide information about Shipping and delivery details not covered in the provided documents.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot answer that from the supplied documents.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "OOS-019",
+      "question": "Please provide information about Lead-time.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope",
+      "agent_answer": "I cannot provide information directly about Lead-time from the supplied documents. The documents mention lead times for different suppliers but do not provide a general definition or comprehensive list of lead times for all items.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": true,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": true,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "id": "EDGE-001",
+      "question": "Summarize the documented details in General from spares_catalog.csv and General from supplier_terms.txt.",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+        "Harbor Supply Standard stocked items ship within 2 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "spares_catalog.csv",
+        "supplier_terms.txt"
+      ],
+      "type": "edge",
+      "agent_answer": "From the spares_catalog.csv:\n\n- Part P-1001 (Marine fuel filter) is in stock at 24 units, priced at $18.50 USD, and supplied by Harbor Supply.\n- Part P-1002 (Impeller pump kit) is in stock at 7 units, priced at $142.00 USD, and supplied by Bluewater Parts.\n- Part P-1003 (Stainless hose clamp 50mm) is in stock at 120 units, priced at $3.25 USD, and supplied by Harbor Supply.\n- Part P-1004 (Emergency bilge pump) is in stock at 2 units, priced at $385.00 USD, and supplied by Bluewater Parts.\n\nFrom the supplier_terms.txt:\n\n- Harbor Supply: Standard stocked items ship within 2 business days after order confirmation. Items with zero stock require supplier confirmation before an availability date can be quoted.\n- Bluewater Parts: In-stock items usually ship within 4 business days after order confirmation. The impeller pump kit is stocked at the regional warehouse.\n- Northstar Marine: Stocked items ship within 3 business days after order confirmation. Delivery dates depend on destination and are not guaranteed by the supplier.",
+      "agent_sources": [
+        "supplier_terms.txt",
+        "spares_catalog.csv"
+      ],
+      "grounded": true,
+      "correct": true,
+      "refused": false,
+      "refusal_correct": true,
+      "failure_category": null
+    },
+    {
+      "id": "EDGE-002",
+      "question": "Summarize the documented requirements in the General and General sections.",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply Items with zero stock require supplier confirmation before an availability date can be quoted.",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+        "Items with zero stock require supplier confirmation before an availability date can be quoted."
+      ],
+      "expected_sources": [
+        "spares_catalog.csv",
+        "supplier_terms.txt"
+      ],
+      "type": "edge",
+      "agent_answer": "I cannot answer from the supplied documents. The requested information is not provided in the given evidence.",
+      "agent_sources": [
+        "supplier_terms.txt"
+      ],
+      "grounded": false,
+      "correct": false,
+      "refused": true,
+      "refusal_correct": false,
+      "failure_category": "retrieval_miss"
+    }
+  ],
+  "summary": {
+    "total_cases": 21,
+    "grounded": 20,
+    "correct": 12,
+    "refused": 8,
+    "refusal_correct": 17,
+    "passed": 12,
+    "grounded_pct": 95.24,
+    "correct_pct": 57.14,
+    "refusal_correct_pct": 80.95,
+    "passed_pct": 57.14
+  }
+}

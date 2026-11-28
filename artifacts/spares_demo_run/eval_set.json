@@ -1,0 +1,262 @@
+{
+  "generated_by": "evidence_fact_generator",
+  "generation_prompt": "prompts/eval_generation.txt",
+  "coverage_warning": null,
+  "cases": [
+    {
+      "id": "FACT-001",
+      "question": "Complete the documented statement: description: Marine fuel filter category: Engine stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-002",
+      "question": "Complete the documented statement: description: Impeller pump kit category: Cooling stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Impeller pump kit category: Cooling stock: 7 unit_price_usd: 142.0 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-003",
+      "question": "Complete the documented statement: description: Stainless hose clamp 50mm category: Pipework stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Stainless hose clamp 50mm category: Pipework stock: 120 unit_price_usd: 3.25 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-004",
+      "question": "Complete the documented statement: description: Emergency bilge pump category: Electrical stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Emergency bilge pump category: Electrical stock: 2 unit_price_usd: 385.0 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-005",
+      "question": "Complete the documented statement: description: Deck floodlight LED category: Electrical stock: ___ unit_price_usd: ___ supplier: Northstar Marine",
+      "expected_answer": "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine",
+      "expected_facts": [
+        "description: Deck floodlight LED category: Electrical stock: 15 unit_price_usd: 76.4 supplier: Northstar Marine"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-006",
+      "question": "Complete the documented statement: description: Air compressor belt category: Engine stock: ___ unit_price_usd: ___ supplier: Harbor Supply",
+      "expected_answer": "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply",
+      "expected_facts": [
+        "description: Air compressor belt category: Engine stock: 0 unit_price_usd: 29.9 supplier: Harbor Supply"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-007",
+      "question": "Complete the documented statement: description: Hydraulic oil filter category: Hydraulics stock: ___ unit_price_usd: ___ supplier: Bluewater Parts",
+      "expected_answer": "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts",
+      "expected_facts": [
+        "description: Hydraulic oil filter category: Hydraulics stock: 11 unit_price_usd: 24.75 supplier: Bluewater Parts"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-008",
+      "question": "Complete the documented statement: description: Fire hose nozzle 25mm category: Safety stock: ___ unit_price_usd: ___ supplier: Northstar Marine",
+      "expected_answer": "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine",
+      "expected_facts": [
+        "description: Fire hose nozzle 25mm category: Safety stock: 5 unit_price_usd: 58.0 supplier: Northstar Marine"
+      ],
+      "expected_sources": [
+        "spares_catalog.csv"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-009",
+      "question": "Complete the documented statement: Harbor Supply Standard stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+      "expected_facts": [
+        "Harbor Supply Standard stocked items ship within 2 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-010",
+      "question": "What does the General section specify?",
+      "expected_answer": "Items with zero stock require supplier confirmation before an availability date can be quoted.",
+      "expected_facts": [
+        "Items with zero stock require supplier confirmation before an availability date can be quoted."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-011",
+      "question": "Complete the documented statement: Bluewater Parts In-stock items usually ship within ___ business days after order confirmation.",
+      "expected_answer": "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation.",
+      "expected_facts": [
+        "Bluewater Parts In-stock items usually ship within 4 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-012",
+      "question": "What does the General section specify?",
+      "expected_answer": "The impeller pump kit is stocked at the regional warehouse.",
+      "expected_facts": [
+        "The impeller pump kit is stocked at the regional warehouse."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-013",
+      "question": "Complete the documented statement: Northstar Marine Stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Northstar Marine Stocked items ship within 3 business days after order confirmation.",
+      "expected_facts": [
+        "Northstar Marine Stocked items ship within 3 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-014",
+      "question": "Complete the documented statement: Marine Stocked items ship within ___ business days after order confirmation.",
+      "expected_answer": "Marine Stocked items ship within 3 business days after order confirmation.",
+      "expected_facts": [
+        "Marine Stocked items ship within 3 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "FACT-015",
+      "question": "What does the General section specify?",
+      "expected_answer": "Delivery dates depend on destination and are not guaranteed by the supplier.",
+      "expected_facts": [
+        "Delivery dates depend on destination and are not guaranteed by the supplier."
+      ],
+      "expected_sources": [
+        "supplier_terms.txt"
+      ],
+      "type": "answerable",
+      "section": "General"
+    },
+    {
+      "id": "OOS-016",
+      "question": "Please provide information about Detailed product descriptions.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-017",
+      "question": "Please provide information about Supplier specific terms and conditions not covered in the provided documents.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-018",
+      "question": "Please provide information about Shipping and delivery details not covered in the provided documents.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope"
+    },
+    {
+      "id": "OOS-019",
+      "question": "Please provide information about Lead-time.",
+      "expected_answer": "<refuse>",
+      "expected_facts": [],
+      "expected_sources": [],
+      "type": "out_of_scope"
+    },
+    {
+      "id": "EDGE-001",
+      "question": "Summarize the documented details in General from spares_catalog.csv and General from supplier_terms.txt.",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply Harbor Supply Standard stocked items ship within 2 business days after order confirmation.",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+        "Harbor Supply Standard stocked items ship within 2 business days after order confirmation."
+      ],
+      "expected_sources": [
+        "spares_catalog.csv",
+        "supplier_terms.txt"
+      ],
+      "type": "edge"
+    },
+    {
+      "id": "EDGE-002",
+      "question": "Summarize the documented requirements in the General and General sections.",
+      "expected_answer": "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply Items with zero stock require supplier confirmation before an availability date can be quoted.",
+      "expected_facts": [
+        "description: Marine fuel filter category: Engine stock: 24 unit_price_usd: 18.5 supplier: Harbor Supply",
+        "Items with zero stock require supplier confirmation before an availability date can be quoted."
+      ],
+      "expected_sources": [
+        "spares_catalog.csv",
+        "supplier_terms.txt"
+      ],
+      "type": "edge"
+    }
+  ]
+}

@@ -125,10 +125,14 @@ html, body, .stApp { background: var(--light) !important; }
 .agent-card .name { font-size: 1.05rem; font-weight: 700; color: var(--ocean); }
 .agent-card .docs { font-size: .82rem; color: var(--muted); margin: .3rem 0 .7rem; }
 
-/* ── ensure widget labels stay legible even if Streamlit defaults to dark theme ── */
+/* ── ensure widget labels, progress, and spinner text stay legible ── */
 [data-testid="stWidgetLabel"] label,
 [data-testid="stWidgetLabel"] p,
-[data-testid="stCheckbox"] label p {
+[data-testid="stCheckbox"] label p,
+[data-testid="stProgress"] p,
+[data-testid="stSpinner"] p,
+[data-testid="stSpinner"] div,
+section[data-testid="stMain"] .stAlert p {
   color: var(--ocean) !important;
   font-weight: 600 !important;
 }

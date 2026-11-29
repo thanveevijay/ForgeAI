@@ -2,13 +2,18 @@
 
 ForgeAI turns a short agent brief and a folder of PDF, TXT, or CSV sources into an inspectable agent definition, an evidence-backed evaluation set, a scorecard, a bounded optimization log, and a final report.
 
+## Demo & Hosted App
+
+- **Recorded Demo Video (3–8 mins):** https://www.loom.com/share/f3c05e5fb0fb428994dd6cc4a45921cb
+- **Hosted Streamlit App:** https://forgeai-thanvee-vijayakumar.streamlit.app/
+
 ## Requirements
 
 - Python 3.10 or newer
-- A reachable OpenAI-compatible model endpoint (Ollama by default; Groq is supported)
+- A reachable OpenAI-compatible model endpoint (Ollama by default; Groq is supported, e.g. `GROQ_MODEL=openai/gpt-oss-20b`)
 - Dependencies from `requirements.txt`
 
-Configure `.env` with `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`; or set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL`. Keep credentials out of commits.
+Configure `.env` with `LLM_PROVIDER=ollama`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL`; or set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL`. For Streamlit Community Cloud, add those keys under **App Settings → Secrets**. Keep credentials out of commits.
 
 ## Run the factory
 
@@ -34,7 +39,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The UI has a factory page for uploading a brief and documents, plus a chat page for definitions already saved under `artifacts/`. A factory run starts only when you press **Run ForgeAI**; chat model calls start when you send a question.
+The UI has a **Build an agent** page for uploading a brief and PDF/TXT/CSV documents (with an option to skip the optimizer for faster runs), plus a **Chat with an agent** page for definitions saved under `artifacts/` with dynamic per-agent example prompts, source citations, and refusal highlighting. A factory run starts only when you press **Run ForgeAI**; chat model calls start when you send a question.
 
 ## Run tests
 
